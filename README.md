@@ -96,6 +96,7 @@ python 项目/coding6.py
     ├── 反向传播与QKV实数例子.md           # lm_head、QKV、softmax 手算反向传播全过程
     ├── 因果掩码与注意力语法.md            # register_buffer / tril / 注意力三行代码逐语法解释
     ├── forward与forward_cached使用时机.md # 训练用 forward、推理用 KV Cache 的判断
+    ├── coding6架构逐层对照.md             # 按 Transformer 架构逐层对照 coding6.py 代码与张量形状
     └── *.jpg                            # 架构/训练/推理示意图
 ```
 
@@ -145,6 +146,7 @@ return torch.multinomial(probs, num_samples=1)
 - [反向传播与QKV实数例子.md](学习/反向传播与QKV实数例子.md)：从 token 到参数更新一步的手算全过程，一次更新让目标词概率 5.2% → 21.4%，loss 2.97 → 1.54
 - [因果掩码与注意力语法.md](学习/因果掩码与注意力语法.md)：`register_buffer`、`torch.tril` 和注意力三行代码的逐语法解释
 - [forward与forward_cached使用时机.md](学习/forward与forward_cached使用时机.md)：训练与推理分别走哪条前向路径
+- [coding6架构逐层对照.md](学习/coding6架构逐层对照.md)：按 Transformer 架构把 `coding6.py` 从头到尾捋一遍——每块代码对应架构哪个组件、训练/推理向量流向和形状变化、与经典 Encoder-Decoder 的差异对照
 - [手搓GPT路线.md](项目/手搓GPT路线.md)：8 阶段路线图、验收标准，以及和经典 Encoder-Decoder 笔记的差异对照
 
 ---
