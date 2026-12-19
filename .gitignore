@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# 训练产物（权重可自行训练生成，不入库）
+*.pt
+*.pth
+
+# 第三方参考代码（仅本地对照，不随本项目分发）
+reference/
