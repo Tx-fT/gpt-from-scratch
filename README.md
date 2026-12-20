@@ -97,6 +97,7 @@ python 项目/coding6.py
     ├── 因果掩码与注意力语法.md            # register_buffer / tril / 注意力三行代码逐语法解释
     ├── forward与forward_cached使用时机.md # 训练用 forward、推理用 KV Cache 的判断
     ├── coding6架构逐层对照.md             # 按 Transformer 架构逐层对照 coding6.py 代码与张量形状
+    ├── Pre-LN与Post-LN.md                # 残差梯度通道、两种 LN 位置对比、为什么需要 ln_f
     └── *.jpg                            # 架构/训练/推理示意图
 ```
 
@@ -147,6 +148,7 @@ return torch.multinomial(probs, num_samples=1)
 - [因果掩码与注意力语法.md](学习/因果掩码与注意力语法.md)：`register_buffer`、`torch.tril` 和注意力三行代码的逐语法解释
 - [forward与forward_cached使用时机.md](学习/forward与forward_cached使用时机.md)：训练与推理分别走哪条前向路径
 - [coding6架构逐层对照.md](学习/coding6架构逐层对照.md)：按 Transformer 架构把 `coding6.py` 从头到尾捋一遍——每块代码对应架构哪个组件、训练/推理向量流向和形状变化、与经典 Encoder-Decoder 的差异对照
+- [Pre-LN与Post-LN.md](学习/Pre-LN与Post-LN.md)：两种 LayerNorm 位置的写法区别、残差恒等梯度通道、为什么 Pre-LN 需要 `ln_f`
 - [手搓GPT路线.md](项目/手搓GPT路线.md)：8 阶段路线图、验收标准，以及和经典 Encoder-Decoder 笔记的差异对照
 
 ---
