@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Helvetica,Arial,sans-serif">
+<rect width="680" height="380" fill="#ffffff"/>
+<text x="340.0" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Tiny Shakespeare 训练曲线（816,705 参数）</text>
+<line x1="60" y1="324.4" x2="660" y2="324.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="328.4" text-anchor="end" font-size="11" fill="#555">1.5</text>
+<line x1="60" y1="276.3" x2="660" y2="276.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="280.3" text-anchor="end" font-size="11" fill="#555">2.0</text>
+<line x1="60" y1="228.3" x2="660" y2="228.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="232.3" text-anchor="end" font-size="11" fill="#555">2.5</text>
+<line x1="60" y1="180.2" x2="660" y2="180.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="184.2" text-anchor="end" font-size="11" fill="#555">3.0</text>
+<line x1="60" y1="132.1" x2="660" y2="132.1" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="136.1" text-anchor="end" font-size="11" fill="#555">3.5</text>
+<line x1="60" y1="84.1" x2="660" y2="84.1" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="88.1" text-anchor="end" font-size="11" fill="#555">4.0</text>
+<line x1="60" y1="36.0" x2="660" y2="36.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="52" y="40.0" text-anchor="end" font-size="11" fill="#555">4.5</text>
+<line x1="60.0" y1="36" x2="60.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="60.0" y="350" text-anchor="middle" font-size="11" fill="#555">0</text>
+<line x1="135.0" y1="36" x2="135.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="135.0" y="350" text-anchor="middle" font-size="11" fill="#555">500</text>
+<line x1="210.0" y1="36" x2="210.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="210.0" y="350" text-anchor="middle" font-size="11" fill="#555">1000</text>
+<line x1="285.0" y1="36" x2="285.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="285.0" y="350" text-anchor="middle" font-size="11" fill="#555">1500</text>
+<line x1="360.0" y1="36" x2="360.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="360.0" y="350" text-anchor="middle" font-size="11" fill="#555">2000</text>
+<line x1="435.0" y1="36" x2="435.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="435.0" y="350" text-anchor="middle" font-size="11" fill="#555">2500</text>
+<line x1="510.0" y1="36" x2="510.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="510.0" y="350" text-anchor="middle" font-size="11" fill="#555">3000</text>
+<line x1="585.0" y1="36" x2="585.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="585.0" y="350" text-anchor="middle" font-size="11" fill="#555">3500</text>
+<line x1="660.0" y1="36" x2="660.0" y2="334" stroke="#f0f0f0" stroke-width="1"/>
+<text x="660.0" y="350" text-anchor="middle" font-size="11" fill="#555">4000</text>
+<line x1="60" y1="334" x2="660" y2="334" stroke="#888" stroke-width="1"/>
+<line x1="60" y1="36" x2="60" y2="334" stroke="#888" stroke-width="1"/>
+<text x="360.0" y="370" text-anchor="middle" font-size="12" fill="#444">训练步数 (iter)</text>
+<text x="16" y="185.0" text-anchor="middle" font-size="12" fill="#444" transform="rotate(-90 16 185.0)">交叉熵 loss</text>
+<polyline fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="6,4" points="60.0,51.8 135.0,276.2 210.0,298.9 285.0,310.7 360.0,317.3 435.0,320.1 510.0,324.4 585.0,326.2"/>
+<polyline fill="none" stroke="#f97316" stroke-width="2.6" points="60.0,51.8 135.0,270.8 210.0,287.0 285.0,295.0 360.0,300.3 435.0,302.9 510.0,307.3 585.0,308.0"/>
+<circle cx="60.0" cy="51.8" r="3" fill="#3b82f6"/>
+<circle cx="135.0" cy="276.2" r="3" fill="#3b82f6"/>
+<circle cx="210.0" cy="298.9" r="3" fill="#3b82f6"/>
+<circle cx="285.0" cy="310.7" r="3" fill="#3b82f6"/>
+<circle cx="360.0" cy="317.3" r="3" fill="#3b82f6"/>
+<circle cx="435.0" cy="320.1" r="3" fill="#3b82f6"/>
+<circle cx="510.0" cy="324.4" r="3" fill="#3b82f6"/>
+<circle cx="585.0" cy="326.2" r="3" fill="#3b82f6"/>
+<text x="579.0" y="340.2" text-anchor="end" font-size="11" fill="#3b82f6">train 1.481</text>
+<circle cx="60.0" cy="51.8" r="3" fill="#f97316"/>
+<circle cx="135.0" cy="270.8" r="3" fill="#f97316"/>
+<circle cx="210.0" cy="287.0" r="3" fill="#f97316"/>
+<circle cx="285.0" cy="295.0" r="3" fill="#f97316"/>
+<circle cx="360.0" cy="300.3" r="3" fill="#f97316"/>
+<circle cx="435.0" cy="302.9" r="3" fill="#f97316"/>
+<circle cx="510.0" cy="307.3" r="3" fill="#f97316"/>
+<circle cx="585.0" cy="308.0" r="3" fill="#f97316"/>
+<text x="579.0" y="300.0" text-anchor="end" font-size="11" fill="#f97316">val 1.671</text>
+<rect x="510" y="44" width="142" height="40" fill="#ffffff" stroke="#ddd" rx="4"/>
+<line x1="520" y1="58" x2="544" y2="58" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="6,4"/><text x="550" y="62" font-size="11" fill="#333">train loss</text>
+<line x1="520" y1="74" x2="544" y2="74" stroke="#f97316" stroke-width="2.6"/><text x="550" y="78" font-size="11" fill="#333">val loss</text>
+</svg>

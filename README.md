@@ -2,7 +2,7 @@
 
 > 不依赖任何预训练模型和现成组件，只用 PyTorch 的基础算子，从 Bigram 开始一步一步手写一个 Decoder-only GPT，并在 Tiny Shakespeare 上训练到能生成莎士比亚风格的文本。
 
-这个项目记录了我从零理解并实现 Transformer 的全过程：**7 个递进阶段**的代码、配套的中文学习笔记，以及每一阶段的参数量和验证集 loss 对比。
+这个项目记录了我从零理解并实现 Transformer 的全过程：**6 个递进版本**（对应学习路线 8 个阶段中的第 1~7 阶段）的代码、配套的中文学习笔记，以及每一版的参数量和验证集 loss 对比。
 
 ---
 
@@ -28,7 +28,7 @@ Will so like in the recoldh's
 ## 项目亮点
 
 - **纯手写**：多头注意力、因果掩码、残差连接、Pre-LayerNorm、FeedForward、Dropout、梯度裁剪、采样策略、KV Cache，全部是自己实现，没有用 `nn.MultiheadAttention`、`nn.Transformer` 等高层模块。
-- **循序渐进**：每个阶段一个文件，改动能直接横向对比；参数量和 loss 一路可视化。
+- **循序渐进**：每个版本一个文件，改动能直接横向对比；参数量和 loss 一路对比（见下表与训练曲线）。
 - **推理优化**：实现了完整的 KV Cache（每层每头缓存 K/V + 动态位置掩码 + prefill/decode），并用贪婪模式验证与朴素生成逐 token 完全一致。
 - **中文笔记**：把注意力、掩码、反向传播（带手算实数例子）都写成了文档。
 
@@ -56,6 +56,10 @@ n_layer    = 4       # 4 层 Transformer Block
 dropout    = 0.1
 参数量      = 816,705
 ```
+
+![Tiny Shakespeare 训练曲线](assets/loss_curve.svg)
+
+> 每 500 步在验证集上评估一次（100 个 batch 平均）：step 0 val 4.335 → step 3500 val **1.671**。train 与 val 差距一直不大，没有明显过拟合。
 
 ---
 
@@ -86,11 +90,12 @@ python 项目/coding6.py
 ├── .gitignore
 ├── data/
 │   └── input.txt                       # Tiny Shakespeare，1,115,394 字符，65 个字符
+├── assets/
+│   └── loss_curve.svg                  # 训练/验证 loss 曲线
 ├── 项目/
-│   ├── coding1.py ~ coding6.py         # 7 个阶段的完整代码
+│   ├── coding1.py ~ coding6.py         # 6 个递进版本（阶段 1~7）的完整代码
 │   ├── 手搓GPT路线.md                   # 8 阶段学习路线与验收标准
-│   ├── 笔记.ipynb
-│   └── 备份.ipynb
+│   └── 笔记.ipynb
 └── 学习/
     ├── 笔记.py                          # Transformer 概念笔记（注意力/掩码/残差/LN/训练推理等）
     ├── 反向传播与QKV实数例子.md           # lm_head、QKV、softmax 手算反向传播全过程
@@ -140,6 +145,15 @@ return torch.multinomial(probs, num_samples=1)
 - `generate_cached`：首次整段 prefill 建立 cache，之后每步只喂 1 个新 token；
 - 贪婪模式下与朴素 `generate` 的输出逐 token 完全一致（`torch.equal` 验证为 `True`）。
 
+**实测**（贪婪生成 60 个 token，结果为 朴素 → KV Cache）：
+
+| 设备 | B=1 | B=32 |
+|---|---|---|
+| CPU（16 线程，torch 2.15+cpu） | 0.11s → 0.12s（≈0.9x） | 0.36s → 0.17s（**≈2.1x**） |
+| GPU（RTX 5060 8GB，torch 2.11+cu128） | 0.28s → 0.31s（≈0.9x） | 0.30s → 0.33s（≈0.9x） |
+
+> 怎么理解这组"不全是加速"的数字：这是 81 万参数的小模型 + ≤64 的短序列 + Python 逐步循环，B=1 时每步的张量拼接和调度开销盖过了省下的计算；批量上来（CPU B=32）收益才显现。KV Cache 的理论收益随序列长度增长（每步注意力从 O(T²) 降到 O(T)），真实大模型推理引擎（如 vLLM 的 PagedAttention）正是围绕它做显存管理——**这里省的是计算，代价是显存**。
+
 ---
 
 ## 学习笔记
@@ -157,7 +171,7 @@ return torch.multinomial(probs, num_samples=1)
 
 - 数据集 `data/input.txt` 为 Tiny Shakespeare（1,115,394 字符，65 个字符的字符级词表），来自 [karpathy/ng-video-lecture](https://github.com/karpathy/ng-video-lecture)。
 - 项目思路受 Andrej Karpathy 的 *ng-video-lecture / nanoGPT* 启发，代码全部重写并加上了中文注释和自己的学习笔记。
-- 目前 KV Cache 实现为教学简化版：总长度不能超过 `block_size`（64），没有做滑窗或 RoPE 外推；GPU 上因模型小、序列短、kernel 启动开销大，实际加速不如长上下文大模型明显，CPU 批量较大时可见约 1.5x 加速。
+- 目前 KV Cache 实现为教学简化版：总长度不能超过 `block_size`（64），没有做滑窗或 RoPE 外推；实测加速比见上文 KV Cache 一节（小模型短序列下 B=1 无明显收益，CPU 批量 B=32 约 2.1x）。
 
 ---
 
